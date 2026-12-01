@@ -1,0 +1,22 @@
+[
+  {"query": "ich plane fürs homelab k3s auf 3 nodes mit argocd, vault, longhorn und cert-manager. laufen sollen am ende nextcloud, paperless und uptime kuma. ist das overkill oder passt das so?", "should_trigger": true},
+  {"query": "Für meinen paperless-companion muss ich Datumsangaben wie '3. März 24' und '2024-03-03' parsen. Soll ich python-dateutil reinziehen oder schreib ich mir das kurz selbst mit regex?", "should_trigger": true},
+  {"query": "schau mal über den diff auf branch feature/notify. hab ne NotificationFactory mit EmailNotifier, SmsNotifier und PushNotifier gebaut plus notify_config.yaml, benutzt wird aktuell aber nur email", "should_trigger": true},
+  {"query": "Our release process for the ci-parser hobby project is: bump version in 3 files, update CHANGELOG by hand, open release PR, 2 approvals, tag, build wheels locally, upload to TestPyPI, smoke test, upload to PyPI, announce. We're two people. Can this be leaner without losing safety?", "should_trigger": true},
+  {"query": "here's my spec for the config system of narratty: defaults in code, then /etc/narratty.yaml, then ~/.config/narratty.yaml, then .narratty.yaml in cwd, then env vars NARRATTY_*, then CLI flags, with a merge strategy per key. the tool currently has 3 options (speed, voice, theme). thoughts before I implement?", "should_trigger": true},
+  {"query": "bevor wir die roadmap für GuardedSleep v2 grillen: geh einmal drüber und wirf raus was eh unnötig ist, die liegt in docs/roadmap-v2.md", "should_trigger": true},
+  {"query": "ich will nur jede nacht ein backup der postgres db von kitchenowl auf den nas. claude hat mir vorhin einen plan mit restic, einem eigenen python-scheduler, prometheus-exporter und grafana-dashboard gemacht. geht das nicht einfacher?", "should_trigger": true},
+  {"query": "Auth für meine kleine Flask-App (5 Nutzer, Familie): eigene JWT-Implementierung, Authlib mit OIDC, oder einfach Authelia als Forward-Auth vor den Traefik? Was würdest du nehmen?", "should_trigger": true},
+  {"query": "add rate limiting to the /api/upload endpoint in src/server/routes.py — and pls kiss, no new framework if we can avoid it", "should_trigger": true},
+  {"query": "Der PR #42 im repo-env fügt für ein einziges Flag ein Plugin-System mit Registry, Entry-Points und Abstract Base Class hinzu. Review bitte mit Blick darauf ob das gerechtfertigt ist", "should_trigger": true},
+  {"query": "erklär mir für meinen vortrag am donnerstag kurz die prinzipien KISS, YAGNI und DRY mit je einem beispiel", "should_trigger": false},
+  {"query": "kannst du diese mail an meinen vermieter einfacher und freundlicher formulieren? es geht um die nebenkostenabrechnung 2025, text kommt gleich", "should_trigger": false},
+  {"query": "write a simple bash script that rsyncs ~/Documents to my NAS at nas.local:/backup/docs every night via cron", "should_trigger": false},
+  {"query": "tests/test_parser.py::test_iso_dates fails since I bumped python to 3.13, traceback says ValueError in fromisoformat. can you fix it?", "should_trigger": false},
+  {"query": "Das Docker-Image von ai-health ist 1,8 GB groß. Kannst du das Dockerfile so umbauen dass es kleiner wird, multi-stage oder slim base?", "should_trigger": false},
+  {"query": "rename all camelCase variables in src/utils/helpers.py to snake_case, keep behavior identical", "should_trigger": false},
+  {"query": "grill me on my plan to migrate the homelab from docker compose to k3s, the openspec change is in openspec/changes/oracle-k3s", "should_trigger": false},
+  {"query": "Kürze die README von narratty auf eine Seite, der Installationsteil soll bleiben, die Feature-Liste kann knapper werden", "should_trigger": false},
+  {"query": "what's the difference between restic and borg for backups? just want to understand the tradeoffs, not deciding anything yet", "should_trigger": false},
+  {"query": "füge in GuardedSleep einen unit test für die funktion compute_alert_level hinzu, die edge cases bei 0 und negativen werten fehlen noch", "should_trigger": false}
+]
