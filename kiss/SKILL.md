@@ -1,6 +1,6 @@
 ---
 name: kiss
-description: Apply KISS to plans (design, roadmap, specs, processes) or code (diffs, changes) - recommend the option with the lowest total cost of ownership, not the fewest lines. Use when the user says "kiss", "keep it simple", "is this overkill/over-engineered", "simplify", before grilling a plan, or when a plan or diff grows beyond the request.
+description: Apply KISS to plans (design, roadmap, specs, processes) or code (diffs, changes) - recommend the option with the lowest total cost of ownership, not the fewest lines, and show the simplest option next to it. Use when the user says "kiss", "keep it simple", "is this overkill/over-engineered", "simplify", "zu kompliziert", "geht das einfacher"; when choosing between approaches or between a library and own code; before grilling a plan; and whenever a plan or diff grows beyond the request, even if nobody says "simple".
 ---
 
 # KISS
@@ -12,17 +12,17 @@ description: Apply KISS to plans (design, roadmap, specs, processes) or code (di
 - Every extra piece of complexity must name a concrete, likely failure or cost it prevents. "Might need it later" is not one.
 - For one-way decisions, prefer the reversible option.
 
-**Not always the simplest option.** Weigh the keep-arguments before recommending. The recommendation is the most probably correct decision, not the most minimal one. Always show the simplest option as a reference line; when the recommendation differs, say why in one sentence.
+**Not always the simplest option.** Weigh the keep-arguments before recommending. The recommendation is the most probably correct decision, not the most minimal one. Always show the simplest option as a reference line, so the user sees the trade-off and can pick the minimal path cheaply; when the recommendation differs, say why in one sentence.
 
 ## Shared steps (both modes)
 
-1. **Existence first:** does this need to exist? Does the platform, an existing tool, the codebase or a library already do it?
+1. **Existence first:** does this need to exist? Does the platform, an existing tool, the codebase or a library already do it? Work that is never built needs no maintenance.
 2. **Dependency ladder:** platform feature → stdlib → established, maintained library (prefer one already installed) → build it.
 3. **Soft budgets up front:** estimate lines, commands, concepts (and steps for processes) per component before starting. Clearly exceeding them is a signal to re-check, not a hard stop.
 
 ## Plan mode (design, roadmap, specs, processes)
 
-Give each component a verdict. Never invent "accidental" just to have something to cut:
+Give each component a verdict. Do not invent "accidental" just to have something to cut: a fabricated cut costs trust in the real ones.
 
 | Verdict | Meaning |
 | --- | --- |
@@ -48,7 +48,7 @@ Budget: <lines / commands / concepts / steps>
 - **Shortest sensible diff:** understand the execution path first, then fix the root cause once, not per symptom. Every changed line must earn its place; remove leftovers from trial and error.
 - **No speculative abstraction:** rule of three. One case: write it. Two: note the duplication. Three: consider an abstraction. No factory for one type, no config for one value, no parameter that always gets the same value.
 - **Boring tech:** well-understood tools and patterns over clever ones; readable over compact.
-- **Non-negotiables:** never simplify away security controls, input validation at trust boundaries, error handling that prevents data loss, tests, or scope the user explicitly asked for.
+- **Non-negotiables:** these are correctness, not complexity, so never simplify away security controls, input validation at trust boundaries, error handling that prevents data loss, tests, or scope the user explicitly asked for.
 
 For a review, report findings as `file:line - what to simplify - simplest option - recommended (+ reason if different)`.
 
