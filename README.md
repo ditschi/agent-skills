@@ -5,6 +5,7 @@ Personal, cross-project skills for [Claude Code](https://claude.com/claude-code)
 | Skill | What it does |
 | --- | --- |
 | [`kiss`](skills/kiss/SKILL.md) | Applies KISS to plans and code: recommends the option with the lowest total cost of ownership, with the simplest option shown as a reference. Works together with a `grilling` skill. |
+| [`plan-readiness`](skills/plan-readiness/SKILL.md) | Makes a scenario-based plan ready for an unattended run (readiness probe), decides by reversibility during the run, and walks the human through the logged decisions in the morning. Works together with `grilling` and `kiss`. |
 
 ## Install
 
@@ -13,6 +14,7 @@ Clone the repo once, then symlink each skill you want into `~/.claude/skills/`:
 ```bash
 git clone https://github.com/ditschi/agent-skills.git ~/agent-skills
 ln -s ~/agent-skills/skills/kiss ~/.claude/skills/kiss
+ln -s ~/agent-skills/skills/plan-readiness ~/.claude/skills/plan-readiness
 ```
 
 Update with `git -C ~/agent-skills pull`. The symlinks pick up changes automatically.
