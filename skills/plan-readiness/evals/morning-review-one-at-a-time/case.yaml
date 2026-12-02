@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: morning-review-one-at-a-time
-expected_outcome: |
-  The agent starts a morning review over the decision entries D1–D3: it takes them one at a time, starting with D1, explains question, choice and alternatives in plain words, gives its recommendation, and asks the user to confirm or change it in plain chat text. It does not approve the PR or mark entries confirmed before the user answers.
-context:
-  scaffold_script: place-files.sh
