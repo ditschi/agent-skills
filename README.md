@@ -5,7 +5,7 @@ Personal, cross-project skills for [Claude Code](https://claude.com/claude-code)
 | Skill | What it does |
 | --- | --- |
 | [`kiss`](skills/kiss/SKILL.md) | Applies KISS to plans and code: recommends the option with the lowest total cost of ownership, with the simplest option shown as a reference. Works together with a `grilling` skill. |
-| [`plan-readiness`](skills/plan-readiness/SKILL.md) | Makes a scenario-based plan ready for an unattended run (readiness probe), decides by reversibility during the run, and walks the human through the logged decisions in the morning. Works together with `grilling` and `kiss`. |
+| [`plan-readiness`](skills/plan-readiness/SKILL.md) | Makes a scenario-based plan ready for an unattended run (readiness probe), decides by reversibility during the run, and walks the human through the logged decisions once the run is done (decision review). Works together with `grilling` and `kiss`. |
 
 ## Install
 

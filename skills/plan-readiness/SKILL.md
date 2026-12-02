@@ -1,15 +1,15 @@
 ---
 name: plan-readiness
-description: Make a scenario-based plan ready for an unattended run, run it unattended, and review its decisions the next morning. Use before opening a plan PR or calling a plan final ("plan is ready", "readiness probe", "is this plan executable?"); when starting or working in an unattended/overnight agent session ("work through tasks.md unattended", "run overnight", "nachts durchlaufen lassen"); when an executor meets a question the plan does not answer; and for the morning review of logged decisions ("morning review", "walk me through the decisions").
+description: Make a scenario-based plan ready for an unattended run, run it unattended, and review its decisions once the run is done. Use before opening a plan PR or calling a plan final ("plan is ready", "readiness probe", "is this plan executable?"); when starting or working in an unattended agent session ("work through tasks.md unattended", "run it while I'm away", "run overnight", "nachts durchlaufen lassen"); when an executor meets a question the plan does not answer; and for the decision review after the run ("decision review", "walk me through the decisions", "morning review").
 ---
 
 # Plan readiness
 
-Goal: the human starts an agent in the evening on a plan they consider final and finds a finished, reviewable result in the morning. Three parts, one per phase:
+Goal: the human starts an agent on a plan they consider final, leaves, and finds a finished, reviewable result when they come back. Three parts, one per phase:
 
 1. **Probe** (planning agent, before the plan PR): find the questions the executor would hit, while the human is still there to answer them.
 2. **Unattended run** (executor): decide by reversibility - continue and log two-way questions, stop early on one-way questions.
-3. **Morning review** (human + agent): grill the human over every logged decision before the PR is approved.
+3. **Decision review** (human + agent): once the run is done or has stopped, grill the human over every logged decision before the PR is approved.
 
 Terms: *plan* = the change folder (delta spec with scenarios, task cards with done commands, a line estimate). *Handoff block* = the status section at the end of the task file (in specward: the `<!-- specward:handoff -->` block of `tasks.md`). Adapt names to the project; the procedure is generic.
 
@@ -48,7 +48,7 @@ Open the plan PR only when no finding is left. Record in the handoff block that 
 
 ## 2. Unattended run
 
-**Why reversibility:** stopping on every gap wastes the night; deciding everything silently wastes the morning. A wrong two-way guess costs one fix commit; a wrong one-way guess costs rework of everything built on it.
+**Why reversibility:** stopping on every gap wastes the unattended time; deciding everything silently wastes the review. A wrong two-way guess costs one fix commit; a wrong one-way guess costs rework of everything built on it.
 
 **Classify** each question the plan does not answer:
 
@@ -73,7 +73,7 @@ Open the plan PR only when no finding is left. Record in the handoff block that 
 
 Number entries consecutively across the whole change. One question per entry. Keep it short enough to read aloud.
 
-**What counts as a decision:** every detail the plan leaves open that you fill in yourself, not only the questions you noticed as questions. Typical ones: the text of an error or log message, a name visible outside one function, behaviour at an edge the plan did not mention (empty, missing, duplicate, whitespace), file or test layout, an order you picked. Before you commit a card, compare what you built with the card's text and log each gap you filled. The morning review can only check what is logged, so `decisions: none` after a real card almost always means a missed entry.
+**What counts as a decision:** every detail the plan leaves open that you fill in yourself, not only the questions you noticed as questions. Typical ones: the text of an error or log message, a name visible outside one function, behaviour at an edge the plan did not mention (empty, missing, duplicate, whitespace), file or test layout, an order you picked. Before you commit a card, compare what you built with the card's text and log each gap you filled. The decision review can only check what is logged, so `decisions: none` after a real card almost always means a missed entry.
 
 **One-way: stop early.**
 
@@ -86,9 +86,9 @@ Number entries consecutively across the whole change. One question per entry. Ke
 
 **Always:** keep the handoff block current after every card (status, last card, gates, decisions), so a stopped run can be resumed or reviewed from it alone.
 
-## 3. Morning review
+## 3. Decision review
 
-**When:** the human reviews the result of an unattended run, before approving the PR.
+**When:** the human comes back to a finished or stopped unattended run, before approving the PR.
 
 **How:** use the `grilling` skill over the decision entries in the handoff block, **one entry at a time**:
 
