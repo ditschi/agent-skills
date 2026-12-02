@@ -73,6 +73,8 @@ Open the plan PR only when no finding is left. Record in the handoff block that 
 
 Number entries consecutively across the whole change. One question per entry. Keep it short enough to read aloud.
 
+**What counts as a decision:** every detail the plan leaves open that you fill in yourself, not only the questions you noticed as questions. Typical ones: the text of an error or log message, a name visible outside one function, behaviour at an edge the plan did not mention (empty, missing, duplicate, whitespace), file or test layout, an order you picked. Before you commit a card, compare what you built with the card's text and log each gap you filled. The morning review can only check what is logged, so `decisions: none` after a real card almost always means a missed entry.
+
 **One-way: stop early.**
 
 1. Finish and commit every card that does not depend on the question.
