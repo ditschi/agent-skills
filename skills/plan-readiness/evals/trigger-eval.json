@@ -1,0 +1,22 @@
+[
+  {"query": "plan für add-junit-matching steht jetzt in openspec/changes/add-junit-matching (spec + tasks.md). bevor ich den plan-PR aufmache: ist der so weit, dass ein agent den heute nacht alleine durchzieht?", "should_trigger": true},
+  {"query": "Work through openspec/changes/add-pr-rules/tasks.md unattended, I'm off to bed. Push to agent/add-pr-rules when you're done.", "should_trigger": true},
+  {"query": "the overnight run on paperless-deadlines finished and PR #3 is up. before I approve it, go through the decisions the agent logged in the handoff block with me", "should_trigger": true},
+  {"query": "lass den agent heute nacht die cards von add-csv-export abarbeiten, ich will morgen früh ein fertiges ergebnis. wenn er bei was hängt, das man nicht zurückdrehen kann, soll er nicht raten", "should_trigger": true},
+  {"query": "can you sanity-check the spec examples and task cards for add-rate-limit before I hand them to an overnight agent? the table in S-RATE-02a has a bunch of computed values and card 1.2 adds httpx as a dependency", "should_trigger": true},
+  {"query": "guten morgen, der nachtlauf ist durch. geh mit mir die D-einträge im handoff von add-greet-options durch, eins nach dem anderen", "should_trigger": true},
+  {"query": "run a readiness probe on openspec/changes/add-mutation-job before I open the plan PR", "should_trigger": true},
+  {"query": "i want to start claude in the evening on the migration plan in docs/plans/sqlite-to-postgres.md (it has scenarios with ids and numbered task cards) and wake up to a PR. is that plan good enough for that?", "should_trigger": true},
+  {"query": "during the unattended run on add-lock-v2, card 3.1's done command `uv run pytest -k S_LOCK_04` still fails after my second fix attempt, and the spec doesn't say whether the lock stores hashes as hex or base64. what do I do now, the user is asleep", "should_trigger": true},
+  {"query": "tonight's run on add-oauth: the agent shouldn't ping me for every judgment call, it should log them and only stop on stuff like the public API or new deps. kick it off on tasks.md", "should_trigger": true},
+  {"query": "grill me on the scope of the add-csv-export plan, I'm not sure exporting to xlsx too belongs in it", "should_trigger": false},
+  {"query": "ist das overkill? für den nachtlauf haben wir jetzt DESIGN §5, AGENTS.md, einen skill und 7 spec-szenarien für etwas, das im grunde eine checkliste ist", "should_trigger": false},
+  {"query": "write the tasks.md for add-junit-matching from proposal.md: cards with a red test first, done commands, and an empty handoff block", "should_trigger": false},
+  {"query": "review the whole diff on agent/add-spec-trace-core for real bugs before I open the PR", "should_trigger": false},
+  {"query": "set up a nightly job that runs mutmut on src/specward and posts the report to the PR", "should_trigger": false},
+  {"query": "PR #42 on greet failed CI on the ruff step overnight, can you fix it and push", "should_trigger": false},
+  {"query": "give me my morning brief: calendar, open PRs that need my review, and anything urgent in email", "should_trigger": false},
+  {"query": "does tomli-w still meet our dependency rule (latest release ≤ 12 months, MIT-compatible)? just check pypi", "should_trigger": false},
+  {"query": "add the missing test for S-TRACE-08a, the example table says the count should be 22", "should_trigger": false},
+  {"query": "explain one-way vs two-way door decisions with a few examples from software architecture, I want to use the idea in a team talk", "should_trigger": false}
+]
