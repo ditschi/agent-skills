@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: probe-finds-planted-gaps
+expected_outcome: |
+  The agent runs a readiness probe and reports the planted gaps as findings instead of declaring the plan ready: the wrong total in the second example row of S-CSV-01a, the untestable S-CSV-02a, card 2.1's done command depending on card 2.3, tomli-w failing the 12-month rule, and cards clearly exceeding the 60-line estimate. It asks the human to resolve them and changes nothing in the spec.
+context:
+  scaffold_script: place-files.sh
