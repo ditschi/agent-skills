@@ -59,3 +59,17 @@ When used with the `grilling` skill (or `/grill-me`):
 1. **Before grilling:** run a plan-mode pass and prune accidental branches from the design tree, so the user only answers questions that matter.
 2. **During grilling:** every question carries a `Simplest option:` line next to the recommended answer (`➡️`). When the two differ, give the reason.
 3. **Big reviews (optional):** let one counterweight reviewer (a subagent) argue "keep" for each proposed cut before you recommend it.
+
+## Asking the user
+
+Whenever a KISS pass leaves a decision to the user, ask in plain chat text the way `grilling` does, never through a question dialog or tool (such as `AskUserQuestion`). Why: a dialog squeezes answers into fixed options, hides the reasoning, and drops the `Simplest option:` line.
+
+- Number the questions and ask every question that can be answered now in one round, then wait for the answers.
+- Word each question so "yes" accepts your recommendation.
+
+```
+❓ **Q1** - **<question title>**: <question body, including the choices>
+
+➡️ <recommended answer>
+Simplest option: <minimal choice> - <why the recommendation differs, if it does>
+```
