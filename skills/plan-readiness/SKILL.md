@@ -17,7 +17,7 @@ Terms: *plan* = the change folder (delta spec with scenarios, task cards with do
 
 **When:** after the delta spec and the task cards are drafted, before the plan PR is opened (or before the human is told the plan is ready). Run it again after big plan changes.
 
-**Why:** a grilled plan still breaks at execution time on things nobody worked through: a wrong number in an example, a dependency that fails the project's rule, a done command that can only pass after a later card, cards that clearly exceed the estimate. A test sketch per scenario finds them cheaply.
+**Why:** a grilled plan still breaks at execution time on things nobody worked through: a wrong number in an example, a dependency that fails the project's rule, a done command that can only pass after a later card, cards that clearly exceed the estimate, a human step (a DNS record, a secret, an answer) buried between agent cards. A test sketch per scenario finds them cheaply.
 
 **How:** one subagent, read-only. Give it the paths of the delta spec, the task file, the project's agent instructions and its dependency rule, and this prompt:
 
@@ -34,6 +34,10 @@ scratch files go to <scratchpad>. Return findings only, no sketches, no praise.
 4. For every card, check that its done command can pass with only this and earlier cards done.
    Report each one that needs a later card.
 5. Compare the cards to the line estimate. Report it if they clearly exceed it.
+6. List every step only the human can do. Each must sit either before the first agent card
+   (prep that is safe before the change exists: create a record, issue a key or secret, answer
+   a question; with a check the agent can run) or after the merge (deploy, live test, cutover,
+   approval). Report each one in between, and each precondition hidden in another plan.
 
 Format: one line per finding: `<scenario/card/row> - <problem> - <suggested fix>`.
 If there are none, answer `no findings`.
@@ -43,6 +47,8 @@ If there are none, answer `no findings`.
 
 - grilled with the human (`grilling` skill) and fixed in the plan, or
 - logged in the handoff block as a two-way decision entry (format below) when it is reversible and the human need not decide.
+
+Human steps move to a first card ("card 0", done before the run) or a closing block after the merge; a step that fits neither splits the change.
 
 Open the plan PR only when no finding is left. Record in the handoff block that the probe ran, its date, and what it found.
 
