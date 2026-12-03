@@ -102,7 +102,7 @@ Number entries consecutively across the whole change. One question per entry. Ke
 2. Ask the human to confirm or change it. Give your recommendation; if hindsight changed it, say so.
 3. Append to the entry ` — confirmed` or ` — changed: <what>`.
 
-Every `changed` entry becomes a fix commit on the branch (red test first where behavior changes) before the PR is approved. When all entries are answered, say so and list the fixes.
+Every `changed` entry becomes a fix commit on the branch (red test first where behavior changes) before the PR is approved. Exception: when the fix needs new accepted spec text, which this PR cannot accept, record it as a follow-up in the project's roadmap and name that follow-up in the entry (` — changed: <what>, follow-up in <change>`). When all entries are answered, say so and list the fixes and follow-ups.
 
 ## Example (specward)
 
