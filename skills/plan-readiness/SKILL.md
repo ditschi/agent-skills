@@ -90,6 +90,12 @@ Number entries consecutively across the whole change. One question per entry. Ke
 
 **Stuck done-check.** If a card's done command still fails after the third attempt to make it pass, stop as above and put the failing output (≤ 40 lines) into the handoff block. Never weaken a test or the done command to get past it.
 
+**Gates once, at the end.** Between cards run only the card's done command (its own test). Slow gates run once per change, in the background, in parallel with the branch diff review: the full check (lint + all tests), mutation testing on the changed modules only, screenshots once per package. Then close all gaps in one go: kill every surviving mutant in changed code with one `test:` commit; a mutant no test can kill (equivalent) becomes a two-way decision entry with the reason. Push and open the PR; CI is the gate.
+
+**Red CI.** After opening the PR, turn on the host's CI auto-fix if it has one (Claude desktop: Auto-fix), else fix red CI yourself. At most 3 fix rounds; then put the failing output (≤ 40 lines) into the handoff block, leave the PR open and stop with one line why.
+
+**Why once:** a mutation run can take an hour and per card it finds little; per-card full checks and screenshots repeat work CI does anyway.
+
 **Always:** keep the handoff block current after every card (status, last card, gates, decisions), so a stopped run can be resumed or reviewed from it alone.
 
 ## 3. Decision review
@@ -106,4 +112,4 @@ Every `changed` entry becomes a fix commit on the branch (red test first where b
 
 ## Example (specward)
 
-In a specward project the plan is `openspec/changes/<id>/`, the one-way list is in `docs/design/DESIGN.md` §5, and the gate after each card is `just check` plus `specward check`. Other projects: substitute their plan folder, list and gate.
+In a specward project the plan is `openspec/changes/<id>/`, the one-way list is in `docs/design/DESIGN.md` §5, the card gate is `just test -k <scenario ID>`, and the end-of-change gates are `just check` (includes `specward check`) and `just mutation "<pkg>.<module>*"`. Other projects: substitute their plan folder, list and gate.
