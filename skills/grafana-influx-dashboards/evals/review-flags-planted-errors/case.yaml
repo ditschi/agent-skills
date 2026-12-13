@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-flags-planted-errors
+expected_outcome: |
+  The agent reviews apps/grafana/dashboards/heatpump-keba.json without changing it and reports the four planted problems with a fix each: spread() as the increase of the change-only counter in panel 2, map() (and group()) before aggregateWindow() in panel 3 that stops the pushdown, the _field set after group() in panel 4 that aggregateWindow() drops so the legend reads Value, and the 10 s refresh. It does not report the correct panels 5, 6 and 7 as broken, and it says that the live check over all ranges is still open because Grafana is not reachable.
+context:
+  scaffold_script: place-files.sh
