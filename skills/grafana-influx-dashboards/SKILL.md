@@ -1,9 +1,9 @@
 ---
-name: grafana-dashboards
+name: grafana-influx-dashboards
 description: Build and review Grafana dashboards whose panels query InfluxDB 2 (Flux), Loki or Prometheus, with boards provisioned from git. Two modes - author (write or change panels and queries) and review (check a board statically and, read-only, against the live Grafana over many time ranges). Use when the user creates, edits, reviews, audits, checks or fixes a Grafana dashboard, panel or Flux panel query, or reports "panel shows no data", "legend says Value", "board is slow", "dashboard hängt", "Panel zeigt nichts an", "Dashboard prüfen"; also for Home Assistant data in Grafana (change-only states, counters, settings), and before testing panel queries against a production InfluxDB.
 ---
 
-# Grafana dashboards
+# Grafana dashboards on InfluxDB
 
 Most broken panels come from a handful of patterns, not from typos. In a 17-board audit, 32 problems traced back to the rules below; *empty* and *wrong* were more common than *error*, so a board that loads without a red triangle is not yet checked.
 
