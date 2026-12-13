@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: author-change-only-panels
+expected_outcome: |
+  The agent adds two stat panels to apps/grafana/dashboards/heatpump-keba.json. "DHW surplus target" reads the newest value of a change-only setting from a long lookback (not only the dashboard range), merged across series and sorted by time before the final last(). "Compressor starts in range" computes the increase of a change-only counter as the newest value up to the range end minus the newest value before the range start, not with spread(). Aggregations follow range |> filter directly. The existing panel stays unchanged, the file is valid JSON with unique panel ids, and nothing is pushed to Grafana.
+context:
+  scaffold_script: place-files.sh

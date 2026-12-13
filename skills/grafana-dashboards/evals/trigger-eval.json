@@ -1,0 +1,22 @@
+[
+  {"query": "bau mir ein grafana dashboard für die wärmepumpe: vorlauf/rücklauf, kWh pro tag, kompressorstarts im zeitraum. daten kommen aus home assistant in influx (bucket homeassistant), datei soll nach apps/grafana/dashboards/", "should_trigger": true},
+  {"query": "the 'Battery % over time' panel on the batteries board times out at 30d, flux query is in apps/grafana/dashboards/batteries.json panel 4. can you make it fast?", "should_trigger": true},
+  {"query": "Im PV-Dashboard zeigt 'Erzeugung im Zeitraum' nachts einfach keine Daten an, tagsüber schon. Woran liegt das?", "should_trigger": true},
+  {"query": "every legend entry in my heating circuit panel just says 'Value', I set _field with set() but it doesn't show up. here's the flux: ...", "should_trigger": true},
+  {"query": "review den PR #171 im homelab repo, der ändert drei dashboards unter apps/grafana/dashboards, bitte auf typische fehler prüfen bevor ich merge", "should_trigger": true},
+  {"query": "geh mal alle grafana boards durch und prüf jedes panel über 24h, 7d, 30d und 1 jahr ob da fehler, leere panels oder falsche werte kommen", "should_trigger": true},
+  {"query": "I want a stat panel that shows the current DHW target temperature from home assistant, but it's often empty because HA only writes it when it changes. how do I write the flux?", "should_trigger": true},
+  {"query": "Kannst du ein Grafana-Panel mit den Loki-Warnungen der letzten 15 Minuten als Stat bauen? Das jetzige wirft 'log queries are not supported as an instant query type'", "should_trigger": true},
+  {"query": "add a 'compressor starts per day' bar chart to heatpump-keba.json, the counter is sensor.keba_compressor_starts_total in influx", "should_trigger": true},
+  {"query": "is it safe to just run all panel queries of our dashboards against prod grafana in parallel to check them quickly? influx has 6 GiB", "should_trigger": true},
+  {"query": "set up a grafana alert rule that pings me on telegram when the influx pod restarts", "should_trigger": false},
+  {"query": "Installier mir Grafana per Helm-Chart in den monitoring namespace mit persistentem Volume und ingress unter grafana.home", "should_trigger": false},
+  {"query": "bau mir in home assistant ein lovelace dashboard für die heizung mit thermostat-karten für jeden raum", "should_trigger": false},
+  {"query": "what's the difference between flux and influxql, and should I learn flux at all now that influxdb 3 is out?", "should_trigger": false},
+  {"query": "set the retention of the influx bucket homeassistant to 2 years and downsample older data to hourly means", "should_trigger": false},
+  {"query": "plot my strava runs from this csv with matplotlib, pace over time and a trend line", "should_trigger": false},
+  {"query": "Telegraf auf dem NAS sammelt keine Docker-Metriken mehr seit dem Update, das Log sagt permission denied auf /var/run/docker.sock", "should_trigger": false},
+  {"query": "write a prometheus recording rule for the 5m error rate of the traefik ingress per service", "should_trigger": false},
+  {"query": "erklär mir kurz wie loki labels und structured metadata zusammenhängen, ich will nur das konzept verstehen", "should_trigger": false},
+  {"query": "build an interactive HTML dashboard for my monthly budget spreadsheet with charts per category", "should_trigger": false}
+]
