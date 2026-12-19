@@ -29,6 +29,8 @@ Ideas borrowed (not copied) from these MIT-licensed skills:
 - [oh-my-claudecode `minimal-code-discipline`](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/skills/minimal-code-discipline/SKILL.md): existence first, dependency ladder, shortest diff, non-negotiables
 - [Robot-Inventor/agent-skills `simple-engineering`](https://github.com/Robot-Inventor/agent-skills/blob/main/skills/simple-engineering/SKILL.md): soft budgets set before implementation
 
+Ideas from books and talks: Kent Beck's *Tidy First?* (make the change easy first, structural changes in their own commit); ArjanCodes' critique of minimal-diff skills (diff size is not code quality).
+
 Ideas borrowed (not copied) from this Apache-2.0-licensed skill:
 
 - [grafana/skills `dashboarding`](https://github.com/grafana/skills/blob/main/skills/grafana-core/dashboarding/SKILL.md): verify what Grafana loaded after a deploy, refresh as load, annotations and drilldown links, current `schemaVersion`

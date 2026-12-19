@@ -45,8 +45,9 @@ Budget: <lines / commands / concepts / steps>
 ## Code mode (diffs, changes)
 
 - **Reuse before writing:** search for an existing helper, type or pattern. Do not copy a helper from a few files away; reuse it.
-- **Shortest sensible diff:** understand the execution path first, then fix the root cause once, not per symptom. Every changed line must earn its place; remove leftovers from trial and error.
-- **No speculative abstraction:** rule of three. One case: write it. Two: note the duplication. Three: consider an abstraction. No factory for one type, no config for one value, no parameter that always gets the same value.
+- **Smallest diff that leaves the touched code at least as easy to change:** understand the execution path first, then fix the root cause once, not per symptom. Every changed line must earn its place; remove leftovers from trial and error. Diff size is a review limit, not the goal: build nothing unrequested and leave untouched code alone.
+- **Make the change easy, then make the easy change:** if the change does not fit the current shape (it would grow a function that already mixes jobs, or copy a branch), first restructure only the touched code without changing behavior, in its own commit, then add the change.
+- **No speculative abstraction:** rule of three. One case: write it. Two: note the duplication. Three: consider an abstraction. A variant named in the task or spec counts as a real case. No factory for one type, no config for one value, no parameter that always gets the same value. Keeping logic apart from I/O is not speculative.
 - **Boring tech:** well-understood tools and patterns over clever ones; readable over compact.
 - **Non-negotiables:** these are correctness, not complexity, so never simplify away security controls, input validation at trust boundaries, error handling that prevents data loss, tests, or scope the user explicitly asked for.
 
