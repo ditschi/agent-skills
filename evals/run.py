@@ -136,9 +136,11 @@ def _json(text: str, default):
         return default
 
 
-def diff_cost(ws: Path, since: str) -> dict:
+def diff_cost(ws: Path, since: str, include_tests: bool = True) -> dict:
     numstat = sh(GIT + ["diff", "--numstat", since], ws).stdout.splitlines()
     rows = [r.split("\t") for r in numstat if r and not r.startswith("-")]
+    if not include_tests:
+        rows = [r for r in rows if not Path(r[2]).name.startswith("test_") and "tests" not in Path(r[2]).parts]
     lines = sum(int(a) + int(d) for a, d, _ in rows)
     return {"lines": lines, "files": len(rows), "cost": lines + 10 * len(rows)}
 
@@ -152,7 +154,7 @@ def run_followups(cell: Cell, state: Path, settings: Settings) -> dict:
         agent = ask_agent(ws, followup.read_text(), None, settings.reference_model, settings.timeout)
         snapshot(ws, "after follow-up")
         results[followup.stem] = {
-            **diff_cost(ws, "HEAD~1"),
+            **diff_cost(ws, "HEAD~1", include_tests=False),  # follow-up cost counts production code only
             "tests": hidden_tests(ws, cell.case, [followup.stem]),
             "agent": agent,
         }
