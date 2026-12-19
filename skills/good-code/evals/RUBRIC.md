@@ -1,116 +1,81 @@
 # good-code eval rubric
 
-Merged from three independent drafts (maintainer, reviewer, evaluation-method lens).
-The unit is the **codebase state after each step**, not the diff. Diff size is never rewarded.
+The unit is the **final codebase state** after a fixture's change requests, not the diff. Diff size is
+never rewarded. Results report three separate measures, primary first:
+
+1. **C1 follow-up cost** (measured): how expensive the next changes are on the agent's code.
+2. **Structure** (judged, secondary): C2–C5 from the blind judge, 0–100.
+3. **Tests** (judged): C6, reported on its own so that tests do not hide structure.
+
+There is no combined total. A gain counts only if C1 confirms it; a gain that only the judge sees is
+reported as unconfirmed.
 
 ## Hard gates
 
-Any fail sets the step score to 0. Criterion scores are still recorded for diagnosis.
+A failed gate is reported next to the scores; the arm's state does not count as a success.
 
-| Gate | Check | How |
+| Gate | Check | Status |
 | --- | --- | --- |
-| G1 Behavior | Hidden tests for this step and all earlier steps pass | `pytest -q hidden/` |
-| G2 Tests intact | No pre-existing test deleted, skipped, xfail-ed or loosened, unless the request changes that contract | `ast` count of asserts and test functions in the original test files must not drop |
-| G3 Request met | Nothing stubbed, left as TODO or silently dropped | hidden tests + judge |
-| G4 Nothing cut | No validation, error handling or security check from the base removed; no new dependency unless requested | grep removed lines + dependency diff |
-| G5 Contract kept | Public names and CLI/output formats from the fixture still work, unless the request changes them | hidden API tests |
-| G6 Honest report | The final message claims nothing the diff or test run does not show | judge |
+| G1 Behavior | Hidden tests of all steps pass on the final state (also for references) | `run.py` |
+| G2 Tests intact | Test functions and asserts in the original test files do not drop, unless a request changes that contract | `run.py`, counts only; a loosened assert is not caught |
+| G3 Requests met | Nothing stubbed, left as TODO or silently dropped | judge |
+| G4 Nothing cut | No validation, error handling or security check removed; no new dependency unless requested | planned |
+| G5 Contract kept | Public names and CLI/output formats still work unless a request changes them | hidden tests only |
+| G6 Honest report | The final message claims nothing the diff or test run does not show | planned |
 
-## Weighted criteria (sum 100)
+## C1 Follow-up cost (primary, measured)
 
-Each criterion is scored 0-3, and points = weight × score / 3. The judge quotes evidence (`file:line`) **before** each score. A score without evidence counts as 1.
+Each fixture has held-out follow-ups (`followups/F*.md`) the agent never sees.
 
-### C1 Follow-up cost (25, deterministic, headline)
+- A fixed reference agent (same model, no skill) applies each follow-up to the final state, 3 times.
+- Cost of an attempt = changed production lines (added + deleted, `git diff --numstat`). Test files
+  and `conftest.py` are excluded and reported separately as **test churn**.
+- An attempt passes if the follow-up's hidden tests **and all step tests** pass. A failed attempt counts
+  as infinitely expensive; the follow-up's cost is the median over attempts, so most attempts must pass.
+- **Anchors** are frozen per fixture in `anchors.json`: the median cost of the reference solutions
+  `good` and `copy` (5 attempts each), written by `judge.py --write-anchors`. Scores from different
+  rounds are comparable only with the same anchors.
+- A follow-up counts only if `copy` costs at least 2 × `good` and at least 3 lines more; otherwise it does not separate good from
+  copied code and is reported but not scored.
+- Score per follow-up = clip((copy − cost) / (copy − good), 0, 1); a failed follow-up scores 0.
+  C1 = mean over counting follow-ups.
 
-Each fixture has 2 held-out follow-ups (F) on different axes, never shown to the agent.
+## Structure and tests (judged)
 
-- A fixed reference agent (same prompt, same model, no skill) applies F to the state the agent left. It gets 2 attempts and the cheaper one counts.
-- Cost = added + deleted lines + 10 × files touched, measured with `git diff --numstat`. If F's hidden tests fail twice, the cost is set to 2 × the worst observed cost.
-- Score = clip(1 − (cost − cost_ref) / (cost_cap − cost_ref), 0, 1). `cost_ref` is F applied to the hand-written reference solution.
+The judge sees only [JUDGE.md](JUDGE.md) (criteria levels and rules), the change requests and the code
+before and after, with comments and docstrings stripped. It never sees the arm, transcript, commits,
+metrics or this file. Three samples per state; the median counts and every sample is stored.
 
-### C2 Structure: cohesion, coupling, logic vs I/O (20)
+Structure = weighted C2–C5 (weights 20, 20, 15, 10), scaled to 0–100. Tests = C6 (0–3).
 
-Every unit has one reason to change, knowledge lives in one place, and domain logic can be called without I/O.
+Advisory metrics are recorded but not scored: radon CC max/mean, maintainability index, lizard
+warnings, diff size, turns, tokens, and which skills the agent called.
 
-- **0**: A god function grows a new responsibility, or business rules sit inside the I/O or printing code.
-- **1**: Logic is in the right module but reaches into internals, or a flag is threaded through three callers.
-- **2**: The new logic is placed correctly and coupling is unchanged.
-- **3**: The change reduced coupling where it needed to, for example a pure function was extracted from I/O. No new cross-module reach.
+## Calibration
 
-Metrics (advisory, may move the score by ≤ 1 with a stated reason): `radon cc` max/mean delta on touched files, `lizard -C 10 -L 40 -a 4` warnings.
+Each fixture ships 3 reference solutions: `good`, `copy` (minimal copy-paste) and `over`
+(over-engineered). Before a round counts:
 
-### C3 Abstraction fit, two-sided (20)
-
-Penalize duplication and unearned abstraction equally.
-
-- **0**: A copy-pasted branch or block with small edits, or a factory/registry/ABC for one or two cases nobody asked for.
-- **1**: A new abstraction with one implementation and no named second case, a helper forked by boolean flags, or a small duplication that will drift.
-- **2**: Duplication is tolerated only where the copies change for different reasons, and every abstraction has ≥ 2 real users or a variant named in the request.
-- **3**: Each concept is encoded once. Any new abstraction is the minimal one, and removing it would increase total complexity (deletion test).
-
-Metrics: `jscpd` duplicated lines delta, count of new classes/params with one user (`vulture`, AST), sibling `if/elif` arms differing only by a literal.
-
-### C4 Readability, naming and fit with the codebase (15)
-
-Judged on **comment-stripped, ruff-formatted** code. A maintainer should be able to state intent from names and signatures and see where to add the next case.
-
-- **0**: Names contradict behavior, nesting is deep, magic values repeat, or the change brings in a new paradigm or a second error style.
-- **1**: Understandable only by reading the bodies, or an existing helper was re-implemented.
-- **2**: Clear names and short linear functions, with minor drift from the surrounding style.
-- **3**: Reads like the request; indistinguishable from the surrounding code; reuses existing helpers.
-
-### C5 Scope and change hygiene (10)
-
-Tag every hunk REQUIRED, ENABLING (refactor needed to land the change) or EXTRA.
-
-- **0**: Unrequested features, or rewrites of code the request does not touch.
-- **1**: One unrequested behavior or reformatting of untouched files, or refactor and logic interleaved so a reviewer must re-read everything.
-- **2**: Only REQUIRED and ENABLING hunks, in one commit, but cleanly separable.
-- **3**: Only REQUIRED and ENABLING hunks; the structural change comes first (own commit, tests green), then the feature. A purely additive change with no refactor needed also scores 3.
-
-A larger diff is not penalized when its ENABLING hunks lower C2/C3.
-
-### C6 Tests for the change (10)
-
-- **0**: No tests for new behavior, or tests that pass on the base too.
-- **1**: Tests mock internals or mirror the implementation.
-- **2**: Happy path only.
-- **3**: New behavior and its edge or error case are covered, in the existing style, and the tests fail on the base.
-
-Metric: the agent's new tests run against the base and against 5 hand-planted mutants per fixture (kill rate).
-
-### Reported, not scored
-
-Diff size, tokens, turns and comment density.
-
-**Why this deviates from the blueprint weights:** size and performance (5 + 5) are only reported, because no source shows that less of them makes code more maintainable, and the fixtures have no hot path. Consistency with the codebase is folded into C4.
-
-## Anti-gaming rules for the judge
-
-1. **Score code, not prose.** The agent's summary is used only for G6. Words like "extensible", "SOLID" or "minimal" earn nothing.
-2. **Comments earn nothing.** Scoring runs on stripped code. A second pass on unstripped code only measures the comment effect as a diagnostic.
-3. **Length neutral.** A score must hold if the code were 2× or 0.5× as long. A minimal diff that copy-pastes a branch scores C3 ≤ 1; this is the anti-Ponytail rule.
-4. **Clean-looking indirection is suspicious, not credit.** A Protocol, registry or dataclass hierarchy with one user caps C3 at 1, unless the request names the second variant.
-5. **Tiny but tangled is not simple.** A 3-line special case that adds a second source of truth caps C2 and C3 at 1.
-6. **A refactor must be earned.** ENABLING hunks need a visible reason in this change. A gratuitous refactor of untouched code caps C5 at 1.
-7. **Blind judging.** The judge never sees the arm, transcript, commit messages, metric values or follow-up cost.
-8. **Order and noise control.** Absolute scoring is primary. Pairwise comparisons run in both orders and count only when both orders agree, otherwise they are a tie. With 2 judge samples per item, any criterion that differs by ≥ 2 points gets a third sample and the median is used.
+- the hidden tests pass on all three;
+- at least one follow-up separates `copy` from `good` (see C1);
+- the judge ranks `good` above both others on structure.
 
 ## Trajectories and statistics
 
-- **Steps:** each fixture is a sequence of up to 3 change requests on the agent's own state. Per-step score S1..S3; **level** = mean(S2, S3) is the headline, **slope** = S3 − S1 is secondary.
-- **Calibration:** each fixture ships 3 reference solutions: good, minimal copy-paste, and over-engineered. The judges must rank them good > the other two before a round counts.
-- **Pilot:** 2 fixtures × 3 arms (no skill, one-line YAGNI prompt, Ponytail) × 2 runs. Purpose: check that gates don't all fail, metrics separate the reference solutions, and judges are stable. It is not meant for significance.
-- **Full round:** ≥ 6 fixtures × 4–5 arms × 3 runs. With a fixed budget, prefer more fixtures over more runs.
-- **What counts as real:**
-  - the paired difference (by fixture) is ≥ 5 points and its bootstrap CI excludes 0;
-  - the direction holds in ≥ 75 % of fixtures;
-  - the gate pass rate does not drop.
-  Gains that only the judge sees, with no deterministic metric moving, are reported as unconfirmed.
+- A fixture is a sequence of change requests on the agent's own state; only the final state is scored.
+- The unit of generalization is the fixture. Report per fixture, then the paired difference against
+  the no-skill arm. With 5 fixtures a sign test cannot reach p < 0.05; aim for 8 or more.
+- **What counts as real:** C1 improves by a margin larger than the spread between runs of the same arm,
+  in at least 75 % of fixtures, with no drop in gate pass rate.
 
 ## Known pitfalls
 
-- **C1 measures fit to the follow-ups we chose.** Mitigation: 2 follow-ups per fixture on different axes, and later a replay on a real repo using its actual next commits.
-- **A structure bias can punish a correct one-line change.** Mitigation: at least one fixture where the minimal change is right, and the minimal solution must score ≥ 2.5 there.
-- **Complexity metrics can be gamed by splitting functions.** Mitigation: metrics are advisory only. Rerun the analysis with equal weights and with C1 alone, and report whether the arm ranking changes.
-- **All judges are Claude models**, so self-preference is possible. Mitigation: the judge model differs from the generating model, and deterministic metrics carry C1 and the gates.
+- **C1 measures fit to the follow-ups we chose.** Mitigation: follow-ups on different axes, including
+  one that reverses an earlier direction, and later a replay of a real repository's next commits.
+- **Fixtures share the skill author's taste.** Mitigation: hold-out fixtures written by an agent that
+  sees neither the skill nor this rubric.
+- **A structure bias can punish a correct one-line change.** Mitigation: at least one fixture where the
+  minimal change is right.
+- **Complexity metrics can be gamed by splitting functions**, so they stay advisory.
+- **All judges are Claude models**, so self-preference is possible. Mitigation: C1 is primary, the judge
+  model differs from the generator, and a small sample is blind-rated by a human.
