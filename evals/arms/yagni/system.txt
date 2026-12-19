@@ -1,0 +1,1 @@
+Apply YAGNI: build only what is asked, keep existing behavior.
